@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 262 83% 58%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 84% 60%;
+    --radius: 0.75rem;
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 222 47% 11%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 222 47% 11%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 213 31% 91%;
+    --card: 222 47% 11%;
+    --card-foreground: 213 31% 91%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 263 70% 50%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 217 91% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 263 70% 50%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 63% 31%;
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 215 28% 17%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 215 28% 17%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Modern gradient backgrounds - Landing page hero */
+.hero-gradient {
+  position: relative;
+  background-image: url('/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Glassmorphism hero card */
+.hero-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Sahayak gradient text */
+.text-gradient-sahayak {
+  background: linear-gradient(135deg, #fb923c 0%, #f472b6 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dashboard overview gradient - soft blue-purple blend */
+.dashboard-overview-gradient {
+  position: relative;
+  background: linear-gradient(135deg, 
+    hsl(230, 40%, 96%) 0%,
+    hsl(250, 50%, 95%) 30%,
+    hsl(220, 45%, 97%) 60%,
+    hsl(240, 35%, 96%) 100%
+  );
+}
+
+.dark .dashboard-overview-gradient {
+  background: linear-gradient(135deg, 
+    hsl(230, 35%, 12%) 0%,
+    hsl(250, 40%, 14%) 30%,
+    hsl(260, 35%, 10%) 60%,
+    hsl(240, 30%, 8%) 100%
+  );
+}
+
+.dashboard-overview-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 40% at 10% 20%, rgba(100, 140, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 90% 80%, rgba(180, 140, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.dark .dashboard-overview-gradient::before {
+  background: 
+    radial-gradient(ellipse 60% 40% at 10% 20%, rgba(100, 140, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 90% 80%, rgba(180, 140, 255, 0.1) 0%, transparent 50%);
+}
+
+.gradient-light {
+  background: linear-gradient(135deg, 
+    hsl(220 60% 98%) 0%, 
+    hsl(230 50% 96%) 25%,
+    hsl(250 40% 97%) 50%,
+    hsl(220 60% 98%) 100%
+  );
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, 
+    hsl(222 47% 6%) 0%, 
+    hsl(230 45% 10%) 25%,
+    hsl(250 40% 8%) 50%,
+    hsl(222 47% 6%) 100%
+  );
+}
+
+/* Page gradient wrapper */
+.page-gradient {
+  min-height: 100vh;
+  background: linear-gradient(135deg, 
+    hsl(220 60% 98%) 0%, 
+    hsl(230 50% 96%) 25%,
+    hsl(250 40% 97%) 50%,
+    hsl(220 60% 98%) 100%
+  );
+}
+
+.dark .page-gradient {
+  background: linear-gradient(135deg, 
+    hsl(222 47% 6%) 0%, 
+    hsl(230 45% 10%) 25%,
+    hsl(250 40% 8%) 50%,
+    hsl(222 47% 6%) 100%
+  );
+}
+
+/* Dashboard gradient */
+.dashboard-gradient {
+  background: linear-gradient(180deg, 
+    hsl(220 20% 97%) 0%, 
+    hsl(230 25% 95%) 100%
+  );
+}
+
+.dark .dashboard-gradient {
+  background: linear-gradient(180deg, 
+    hsl(222 47% 6%) 0%, 
+    hsl(222 47% 8%) 100%
+  );
+}
+
+/* Card glass effect for dark mode */
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth transitions for theme changes */
+*, *::before, *::after {
+  transition-property: background-color, border-color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+}
+
+/* Modern scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(217 91% 60% / 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 91% 60% / 0.5);
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(221 83% 53%), hsl(262 83% 58%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .gradient-text {
+  background: linear-gradient(135deg, hsl(217 91% 60%), hsl(263 70% 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
